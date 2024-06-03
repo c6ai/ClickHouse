@@ -3,7 +3,7 @@
 # type: ignore
 
 import unittest
-from ci import CiOptions
+from ci_settings import CiSettings
 from pr_info import PRInfo
 
 _TEST_BODY_1 = """
@@ -132,7 +132,7 @@ _TEST_JOB_LIST = [
 
 class TestCIOptions(unittest.TestCase):
     def test_pr_body_parsing(self):
-        ci_options = CiOptions.create_from_pr_message(
+        ci_options = CiSettings.create_from_pr_message(
             _TEST_BODY_1, update_from_api=False
         )
         self.assertFalse(ci_options.do_not_test)
@@ -144,7 +144,7 @@ class TestCIOptions(unittest.TestCase):
 
     def test_options_applied(self):
         self.maxDiff = None
-        ci_options = CiOptions.create_from_pr_message(
+        ci_options = CiSettings.create_from_pr_message(
             _TEST_BODY_2, update_from_api=False
         )
         self.assertCountEqual(
@@ -188,7 +188,7 @@ class TestCIOptions(unittest.TestCase):
 
     def test_options_applied_2(self):
         self.maxDiff = None
-        ci_options = CiOptions.create_from_pr_message(
+        ci_options = CiSettings.create_from_pr_message(
             _TEST_BODY_3, update_from_api=False
         )
         self.assertCountEqual(ci_options.include_keywords, ["analyzer"])
@@ -212,7 +212,7 @@ class TestCIOptions(unittest.TestCase):
 
     def test_options_applied_3(self):
         self.maxDiff = None
-        ci_options = CiOptions.create_from_pr_message(
+        ci_options = CiSettings.create_from_pr_message(
             _TEST_BODY_4, update_from_api=False
         )
         self.assertIsNone(ci_options.include_keywords, None)
